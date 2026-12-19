@@ -48,25 +48,24 @@ the site must be served from the domain root.
 - `img/` — optimised photos (client job photos + approved design imagery)
 - `fonts/` — self-hosted Lato + Playfair Display (woff2)
 
-## Forms (GoHighLevel)
+## Forms (Sales Brain → GoHighLevel)
 
-The quote modal and contact form are wired for GHL external form tracking:
+The quote modal and contact form post straight to Sales Brain, which puts each
+lead into the client's GHL account (fields mapped, Lead Source set). There is no
+GHL tracking script or form embed on the site.
 
-- The GHL tracking script (`link.msgsndr.com/js/external-tracking.js`,
-  tracking id `tk_c75c0c68581c413f905aab04b2b973c5`) is loaded in the
-  `<head>` of every page.
-- Every field has a `name` + `data-ghl-field` mapping: `full_name`,
-  `email`, `phone`, `service_needed`, `property_address`,
-  `property_size`, `job_notes` → `contact.*`.
-- Forms submit through the native submit event (nothing calls
-  `preventDefault`), so GHL captures the submission, then the browser
-  follows the form action to `/thank-you/`.
-- `/thank-you/` (noindex, excluded from the sitemap) personalises the
-  greeting and summarises what was submitted from the query string (with a
-  `sessionStorage` fallback), then strips the query from the URL/history.
-
-In the GHL sub-account, enable **Form Analytics** and **Form Submissions**
-in Settings for submissions to sync to contacts.
+- Every form: `action="https://app.salesbrain.com.au/api/lead/f4a6d8f4-2c7c-4f15-86bc-b5cafffd96fb"`,
+  `method="post"`, `enctype="multipart/form-data"`.
+- Fields (unchanged): `full_name`, `phone`, `email`, `service_needed`,
+  `property_address`, `property_size`, `job_notes`, plus hidden
+  `source_page` (the page path), `redirect`
+  (`https://www.cwslawnandgardencare.com.au/thank-you/`) and the honeypot
+  `_hp_url` (off-screen, never filled by people).
+- Forms submit natively (nothing calls `preventDefault`); `js/site.js` keeps a
+  `sessionStorage` copy so `/thank-you/` can show what was sent.
+- `/thank-you/` (noindex, excluded from the sitemap) greets by first name from
+  `?name=` or the `sessionStorage` copy, summarises the request, then strips the
+  query from the URL/history.
 
 ## Analytics
 

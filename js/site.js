@@ -85,9 +85,9 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeQuote(); });
   if (modal) modal.addEventListener('click', function (e) { if (e.target === modal.firstElementChild) closeQuote(); });
 
-  // Quote forms submit natively (GHL external tracking captures the submit
-  // event and syncs data-ghl-field/name fields to contact fields — do not
-  // preventDefault) and redirect to /thank-you/ via the form action.
+  // Quote forms post natively to Sales Brain's lead endpoint (form action),
+  // which adds the lead to the CRM and redirects to /thank-you/ (the hidden
+  // redirect field) — do not preventDefault.
   // A sessionStorage copy backs up personalisation on the thank-you page.
   document.querySelectorAll('form[data-quote-form], form[data-page-form]').forEach(function (form) {
     form.addEventListener('submit', function () {

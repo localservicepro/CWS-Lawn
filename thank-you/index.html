@@ -3,6 +3,7 @@
 <head>
 <!-- sales-brain:analytics -->
 <script>addEventListener('load',function(){try{if(!/\/(thank-?you|thanks)(\/|$)/i.test(location.pathname)||typeof gtag!=='function')return;var k='sb-lead:'+location.pathname+location.search;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');gtag('event','generate_lead',{page_path:location.pathname});}catch(e){}});</script>
+<script src="https://app.salesbrain.com.au/api/site-widgets/f4a6d8f4-2c7c-4f15-86bc-b5cafffd96fb" defer></script>
 <!-- /sales-brain:analytics -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,10 +23,6 @@
 <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/playfair-display-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
-<script
-  src="https://link.msgsndr.com/js/external-tracking.js"
-  data-tracking-id="tk_c75c0c68581c413f905aab04b2b973c5">
-</script>
 </head>
 <body>
 <nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(42,62,38,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.1);">
@@ -122,6 +119,11 @@
   ['full_name','email','phone','service_needed','property_address','property_size','job_notes'].forEach(function (k) {
     if (params.get(k)) data[k] = params.get(k);
   });
+  if (params.get('name') && !data.full_name) {
+    var stored = {};
+    try { stored = JSON.parse(sessionStorage.getItem('cws_quote') || '{}'); } catch (e) {}
+    data = stored.full_name ? stored : { full_name: params.get('name') };
+  }
   if (!Object.keys(data).length) {
     try { data = JSON.parse(sessionStorage.getItem('cws_quote') || '{}'); } catch (e) { data = {}; }
   }
@@ -228,7 +230,10 @@
     </div>
 
     <div data-form-body>
-    <form data-quote-form action="/thank-you/" method="get" style="display: flex; flex-direction: column; gap: 18px;">
+    <form data-quote-form action="https://app.salesbrain.com.au/api/lead/f4a6d8f4-2c7c-4f15-86bc-b5cafffd96fb" method="post" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 18px;">
+      <input type="hidden" name="source_page" value="/thank-you/">
+      <input type="hidden" name="redirect" value="https://www.cwslawnandgardencare.com.au/thank-you/">
+      <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;"><label>Leave this field empty<input type="text" name="_hp_url" tabindex="-1" autocomplete="off" value=""></label></div>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px;">
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <label style="color: rgba(255,255,255,0.9); font-size: 12px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase;">Full Name</label>
